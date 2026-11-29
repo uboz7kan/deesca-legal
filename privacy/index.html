@@ -39,7 +39,7 @@
       <h2>Data we collect</h2>
       <ul>
         <li><strong>Account:</strong> when you first open the app we create an account with a random identifier and no email. If you choose to link it, we also store your Sign in with Apple identifier or your email address (passwordless sign-in).</li>
-        <li><strong>You provide:</strong> your name and your partner's name/details, relationship status, onboarding answers (including how you heard about Deesca), the text of arguments and reflections you enter, screenshots you upload, voice recordings you make, and what is said during a live session.</li>
+        <li><strong>You provide:</strong> your name and your partner's name/details, relationship status, onboarding answers (including how you heard about Deesca), the text of arguments and reflections you enter, screenshots you upload, and voice recordings you make.</li>
         <li><strong>Generated:</strong> AI analyses (mediation reports, cooldown reports, red-flag analyses), a per-user "relationship memory" summary, mood/journal entries, and usage counts.</li>
         <li><strong>Automatic:</strong> basic device/diagnostic data, crash reports, and product-usage events (for example, that a screen was opened or a plan was selected), tied to your random account identifier. These never include the text you write, transcripts, screenshots, names, or your email address.</li>
         <li><strong>Purchases:</strong> subscription status via Apple/RevenueCat. We never receive your full payment-card details.</li>
@@ -50,16 +50,15 @@
 
       <h2>Audio</h2>
       <p>Voice recordings are sent for transcription, then <strong>discarded</strong> — we do not retain the raw audio. The resulting text is stored as your session/journal content.</p>
-      <p><strong>Live sessions.</strong> In the Live Argument screen you can talk it through with Deesca live. While a session is running, the audio from your phone's microphone is streamed to OpenAI so Deesca can listen and answer out loud. It can pick up everyone in the room, so make sure the other person knows Deesca is listening and agrees before you start. We do not record or store the audio of a live session; only the written transcript is kept, and you can edit it before it is analyzed. A session stops when you end it, and is limited in length.</p>
 
       <h2>AI processing &amp; your explicit consent</h2>
       <p>Deesca's core features work by sending the content you choose to submit to trusted third-party AI providers, which generate your guidance. <strong>Before any of your content is sent to these providers, we ask for your explicit consent inside the app</strong> — you are shown a clear disclosure of what is sent and to whom, and you must agree before Deesca proceeds. You can withdraw at any time by deleting your account (see “Your rights &amp; choices”).</p>
       <p>What we send, and to whom:</p>
       <ul>
         <li><strong>Anthropic (“Claude”)</strong> — receives the text you type, the screenshots you upload, and the transcripts of what you say, in order to generate mediation reports, coaching replies, red-flag analyses, and cooldown reports.</li>
-        <li><strong>OpenAI</strong> — receives the voice recordings you make, to transcribe them into text, and the live audio of a live session, so Deesca can listen and answer you out loud. We do not retain the raw audio. For live sessions OpenAI also receives a one-way hashed identifier, which cannot be turned back into your account and is used only to prevent abuse.</li>
+        <li><strong>OpenAI</strong> — receives the voice recordings you make, solely to transcribe them into text. The audio is discarded immediately after transcription; we do not retain it.</li>
       </ul>
-      <p>We send only the relationship content you choose to submit. We do <strong>not</strong> send your email address or other account identifiers to these AI providers (apart from the hashed identifier described above), and all transmission is over encrypted connections.</p>
+      <p>We send only the relationship content you choose to submit. We do <strong>not</strong> send your email address or other account identifiers to these AI providers, and all transmission is over encrypted connections.</p>
       <p><strong>Equal protection.</strong> We only share your data with third parties that are contractually bound to protect it to at least the same standard described in this policy. Anthropic and OpenAI process your data under their commercial API terms, which <strong>do not use your content to train their models</strong>. Your content is never sold and is never used for advertising or cross-app tracking.</p>
 
       <h2>Other service providers (sub-processors)</h2>
@@ -80,6 +79,9 @@
         <li><strong>Delete everything:</strong> Settings → Delete account permanently erases your account and all associated data (sessions, journals, coach memory, partner details).</li>
         <li><strong>Manage subscription:</strong> through your Apple ID settings.</li>
       </ul>
+
+      <h2>Android waitlist (website)</h2>
+      <p>If you join the Android waitlist on deesca.com, we store the email address you enter, your browser's language setting and whether you asked to test the app early, on Supabase. We use them only to email you once when Deesca is available on Google Play and, if you asked to test it, to invite that address to Google Play's pre-release test. After launch we delete the whole list. We don't add you to a newsletter or share the address. To be removed sooner, write to deescaapp@gmail.com.</p>
 
       <h2>Children</h2>
       <p>Deesca is for people aged 16 and over. During setup we ask whether you are 16 or older, and anyone who answers that they are younger cannot continue. We do not save that answer to your account; we only record, as a usage event, that the under-16 stop was shown. If you believe someone under 16 has given us their data, contact us and we will delete it.</p>

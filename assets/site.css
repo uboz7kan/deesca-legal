@@ -486,3 +486,21 @@ h3 { font-size: 20px; line-height: 1.25; letter-spacing: -0.015em; font-weight: 
 .author-box img { flex-shrink: 0; margin-top: 4px; }
 .author-box b { display: block; color: var(--ink); font-size: 16px; margin-bottom: 4px; }
 .article .author-box p { margin: 0; font-size: 15px; line-height: 1.6; }
+
+/* Android waitlist (/android/) */
+.waitlist { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 0; }
+.waitlist input[type="email"] {
+  flex: 1 1 240px; min-width: 0; font: inherit; font-size: 16px; color: var(--ink);
+  background: var(--surface); border: 1.5px solid var(--rule); border-radius: 999px; padding: 14px 22px;
+}
+.waitlist input[type="email"]::placeholder { color: var(--ink-faint); }
+.waitlist input[type="email"]:focus { outline: none; border-color: var(--accent-bright); box-shadow: 0 0 0 4px var(--accent-soft); }
+.waitlist .btn { flex: 0 0 auto; }
+.waitlist .btn:disabled { opacity: .6; cursor: default; transform: none; }
+.waitlist .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.waitlist-test { flex: 1 1 100%; display: flex; gap: 10px; align-items: flex-start; margin-top: 6px; font-size: 15px; line-height: 1.45; color: var(--ink-soft); cursor: pointer; }
+.waitlist-test input { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); }
+@media (max-width: 520px) { .waitlist .btn { flex: 1 1 100%; } }
+.waitlist-status { min-height: 1.6em; margin: 14px 0 0; font-weight: 600; font-size: 16px; color: var(--ink-soft); }
+.waitlist-status.is-ok { color: var(--sage); }
+.waitlist-status.is-error { color: var(--rose); }

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Deesca for Android: join the waitlist</title>
+<meta name="description" content="Deesca is coming to Google Play. Leave your email and we'll write when the relationship coach and mediator is on Android, or invite you to test it first.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://deesca.com/android/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deesca">
+<meta property="og:title" content="Deesca is coming to Android">
+<meta property="og:description" content="Deesca is coming to Google Play. Leave your email and we'll write when the relationship coach and mediator is on Android, or invite you to test it first.">
+<meta property="og:url" content="https://deesca.com/android/">
+<meta property="og:image" content="https://deesca.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deesca: Stop having the same fight. A relationship coach and mediator for couples, on iPhone.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6780991520">
+<meta name="theme-color" content="#F6EEE2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15122B" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Deesca",
+      "item": "https://deesca.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Android",
+      "item": "https://deesca.com/android/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/img/mark.png" alt="" width="32" height="23">Deesca</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#how">How it works</a>
+      <a href="/guides/">Guides</a>
+      <a href="/#about">About</a>
+      <a href="/#faq">FAQ</a>
+      <a class="btn btn-primary btn-sm" href="https://apps.apple.com/app/id6780991520">Get the app</a>
+    </nav>
+    <details class="menu">
+      <summary aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+      <div class="menu-panel">
+        <a href="/#how">How it works</a>
+        <a href="/guides/">Guides</a>
+        <a href="/#about">About</a>
+        <a href="/#faq">FAQ</a>
+        <a class="btn btn-primary" href="https://apps.apple.com/app/id6780991520">Get the app</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <!-- The form calls public.join_android_waitlist (supabase/android-waitlist-schema.sql)
+       with the publishable key, which is public by design. The promise under the
+       form (one email at launch, a test invite only if ticked, then we delete it)
+       is also in privacy/: keep them in step. -->
+  <section class="hero" style="min-height: 64vh;">
+    <div class="mesh" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="wrap" style="max-width: 680px;">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Deesca</a><span aria-hidden="true">/</span><span>Android</span></nav>
+      <span class="eyebrow">Coming to Google Play</span>
+      <h1>Deesca is coming <span class="grad">to Android.</span></h1>
+      <p class="lede">Deesca is on iPhone today, and the Android version is on its way. Leave your email and we'll write when it's on Google Play.</p>
+
+      <form class="waitlist" id="waitlist" novalidate>
+        <label class="sr-only" for="wl-email">Email address</label>
+        <input id="wl-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@gmail.com" required maxlength="254">
+        <!-- Honeypot: people never see or fill it; bots usually do. -->
+        <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-primary" type="submit">Tell me when it's out</button>
+        <label class="waitlist-test">
+          <input type="checkbox" name="tester">
+          <span>I'd like to test it before launch. Google sends test invites to your Google account, so use the Gmail address on your Android phone.</span>
+        </label>
+      </form>
+      <p class="waitlist-status" id="wl-status" role="status" aria-live="polite"></p>
+      <p class="btn-note">We email you once when Deesca is on Google Play, plus a test invite if you ticked the box. After launch we delete the list. No newsletter, never shared. <a href="/privacy/">Privacy Policy</a>.</p>
+      <p class="btn-note">On iPhone? <a href="https://apps.apple.com/app/id6780991520">Get Deesca on the App Store</a>.</p>
+    </div>
+  </section>
+
+  <script>
+  (function () {
+    var form = document.getElementById('waitlist');
+    var status = document.getElementById('wl-status');
+    var button = form.querySelector('button');
+    var ENDPOINT = 'https://sifbnszqecvgsiykwlbc.supabase.co/rest/v1/rpc/join_android_waitlist';
+    var KEY = 'sb_publishable_E80zyel9wtoub5mGx1YZnw_kASpowBF';
+
+    function show(text, kind) {
+      status.textContent = text;
+      status.className = 'waitlist-status' + (kind ? ' is-' + kind : '');
+    }
+    function done(tester) {
+      show(tester
+        ? "You're on the list. We'll send a test invite to this address soon."
+        : "You're on the list. We'll write when Deesca is on Google Play.", 'ok');
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = form.email.value.trim();
+      var tester = form.tester.checked;
+      if (form.website.value) { done(tester); return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { show('That email doesn\'t look right. Mind checking it?', 'error'); form.email.focus(); return; }
+      button.disabled = true;
+      show('Adding you…');
+      fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { apikey: KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_email: email, p_locale: navigator.language || null, p_tester: tester }),
+      }).then(function (res) {
+        if (!res.ok) throw new Error(res.status);
+        form.reset();
+        form.hidden = true;
+        done(tester);
+      }).catch(function () {
+        button.disabled = false;
+        show('Something went wrong on our side. Please try again in a minute.', 'error');
+      });
+    });
+  })();
+  </script>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-blurb">
+        <a class="brand" href="/"><img src="/img/mark.png" alt="" width="32" height="23">Deesca</a>
+        <p>A relationship coach and mediator for couples. Both sides in, one fair plan out. Free to try on iPhone.</p>
+      </div>
+      <div>
+        <h2 class="foot-h">Deesca</h2>
+        <ul>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/relationship-mediator/">Relationship mediator app</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a href="https://apps.apple.com/app/id6780991520">Download on the App Store</a></li>
+          <li><a href="/android/">Android waitlist</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Guides</h2>
+        <ul>
+          <li><a href="/guides/feel-unheard-in-relationship/">I feel unheard in my relationship</a></li>
+          <li><a href="/guides/my-husband-yells-at-me/">My husband yells at me</a></li>
+          <li><a href="/guides/feel-like-roommates-in-relationship/">We feel like roommates, not partners</a></li>
+          <li><a href="/guides/how-to-make-up-after-a-fight/">How to make up after a fight</a></li>
+          <li><a href="/guides/couples-communication-exercises/">10 communication exercises for couples</a></li>
+          <li><a href="/guides/relationship-check-in-questions/">25 relationship check-in questions</a></li>
+          <li><a href="/guides/why-we-keep-having-the-same-argument/">Why we keep having the same argument</a></li>
+          <li><a href="/guides/silent-treatment-in-relationships/">My partner gives me the silent treatment</a></li>
+          <li><a href="/guides/how-to-apologize-to-your-partner/">How to apologize to your partner</a></li>
+          <li><a href="/guides/how-to-fight-fair-in-a-relationship/">How to fight fair in a relationship</a></li>
+          <li><a href="/guides/questions-to-ask-after-a-fight/">30 questions to ask after a fight</a></li>
+          <li><a href="/guides/is-it-normal-to-fight-in-a-relationship/">Is it normal to fight in a relationship?</a></li>
+          <li><a href="/guides/best-relationship-apps-for-couples/">Best relationship apps for couples (2026)</a></li>
+          <li><a href="/guides/conflict-resolution-apps-for-couples/">Conflict resolution apps for couples</a></li>
+          <li><a href="/guides/my-partner-shuts-down-during-arguments/">My partner shuts down during arguments</a></li>
+          <li><a href="/guides/my-boyfriend-gets-defensive/">My boyfriend gets defensive when I tell him how I feel</a></li>
+          <li><a href="/guides/red-flags-in-texts/">Red flags in texts</a></li>
+          <li><a href="/guides/how-to-stop-fighting-with-your-partner/">How to stop fighting with your partner</a></li>
+          <li><a href="/guides/how-to-communicate-with-your-partner/">How to communicate with your partner without fighting</a></li>
+          <li><a href="/guides/what-to-say-after-a-fight/">What to say after a fight with your partner</a></li>
+          <li><a href="/guides/do-we-need-couples-counseling/">Do we need couples counseling? 8 signs</a></li>
+          <li><a href="/guides/ai-relationship-advice/">AI relationship advice</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Help</h2>
+        <ul>
+          <li><a href="/support/">Support</a></li>
+          <li><a href="/privacy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/impressum/">Impressum</a></li>
+          <li><a href="mailto:deescaapp@gmail.com">deescaapp@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p>Deesca offers supportive, constructive relationship coaching and reflection. It is not a substitute for professional legal advice or psychological therapy, and its insights are estimates meant to help you reflect, not verdicts.</p>
+      <p>© 2026 Deesca</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
