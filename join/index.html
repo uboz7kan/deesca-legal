@@ -269,6 +269,15 @@
 
     var openApp = document.getElementById('openApp');
 
+    // Android has no App Store: send those visitors to the Android page instead
+    // (the waitlist now; switch to the Google Play listing once Deesca is live there:
+    // https://play.google.com/store/apps/details?id=com.truceful.app).
+    if (/Android/i.test(navigator.userAgent)) {
+      var getApp = document.getElementById('getApp');
+      getApp.setAttribute('href', 'https://deesca.com/android/');
+      getApp.textContent = 'Deesca for Android';
+    }
+
     if (code) {
       document.getElementById('code').textContent = code;
       openApp.setAttribute('href', 'truceful://rooms?join=' + encodeURIComponent(code));
