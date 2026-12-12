@@ -31,7 +31,7 @@
     <a class="back" href="../">← Legal</a>
     <div class="card">
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated: December 3, 2026. Operated by Deesca, an independent developer ("we", "us"). Contact: deescaapp@gmail.com.</p>
+      <p class="updated">Last updated: December 11, 2026. Operated by Deesca, an independent developer ("we", "us"). Contact: deescaapp@gmail.com.</p>
 
       <h2>Who we are</h2>
       <p>Deesca is a mobile app that helps couples move from conflict to clarity using AI-assisted mediation, coaching, and reflection.</p>
@@ -39,27 +39,39 @@
       <h2>Data we collect</h2>
       <ul>
         <li><strong>Account:</strong> when you first open the app we create an account with a random identifier and no email. If you choose to link it, we also store your Sign in with Apple identifier, your Google sign-in identifier (on Android) or your email address (passwordless sign-in).</li>
-        <li><strong>You provide:</strong> your name and your partner's name/details, relationship status, onboarding answers (including how you heard about Deesca), the text of arguments and reflections you enter, screenshots you upload, and voice recordings you make.</li>
+        <li><strong>You provide:</strong> your name and your partner's name/details, relationship status, onboarding answers (including how you heard about Deesca), the text of arguments and reflections you enter, screenshots you upload, voice recordings you make, and what is said during a live session.</li>
         <li><strong>Generated:</strong> AI analyses (mediation reports, cooldown reports, red-flag analyses), a per-user "relationship memory" summary, mood/journal entries, and usage counts.</li>
         <li><strong>Automatic:</strong> basic device/diagnostic data, crash reports, and product-usage events (for example, that a screen was opened or a plan was selected), tied to your random account identifier. These never include the text you write, transcripts, screenshots, names, or your email address.</li>
         <li><strong>Purchases:</strong> subscription status via Apple or Google Play, and RevenueCat. We never receive your full payment-card details.</li>
+        <li><strong>Advertising measurement:</strong> that the app was installed and opened, shared with Meta so we can tell whether our own ads work. See “Advertising measurement (Meta)” below.</li>
       </ul>
 
       <h2>How we use it</h2>
-      <p>To provide and personalize the app, generate AI guidance, remember context across sessions, enforce fair-use limits, process subscriptions, and maintain security. We do <strong>not</strong> sell your data or use it for advertising.</p>
+      <p>To provide and personalize the app, generate AI guidance, remember context across sessions, enforce fair-use limits, process subscriptions, and maintain security. We do <strong>not</strong> sell your data. The only advertising use is measuring our own ads, described under “Advertising measurement (Meta)”; nothing you write, say or upload is part of it.</p>
 
       <h2>Audio</h2>
       <p>Voice recordings are sent for transcription, then <strong>discarded</strong> — we do not retain the raw audio. The resulting text is stored as your session/journal content.</p>
+      <p><strong>Live sessions.</strong> In the Live Argument screen you can talk it through with Deesca live. While a session is running, the audio from your phone's microphone is streamed to OpenAI so Deesca can listen and answer out loud. It can pick up everyone in the room, so make sure the other person knows Deesca is listening and agrees before you start. We do not record or store the audio of a live session; only the written transcript is kept, and you can edit it before it is analyzed. A session stops when you end it, and is limited in length.</p>
 
       <h2>AI processing &amp; your explicit consent</h2>
       <p>Deesca's core features work by sending the content you choose to submit to trusted third-party AI providers, which generate your guidance. <strong>Before any of your content is sent to these providers, we ask for your explicit consent inside the app</strong> — you are shown a clear disclosure of what is sent and to whom, and you must agree before Deesca proceeds. You can withdraw at any time by deleting your account (see “Your rights &amp; choices”).</p>
       <p>What we send, and to whom:</p>
       <ul>
         <li><strong>Anthropic (“Claude”)</strong> — receives the text you type, the screenshots you upload, and the transcripts of what you say, in order to generate mediation reports, coaching replies, red-flag analyses, and cooldown reports.</li>
-        <li><strong>OpenAI</strong> — receives the voice recordings you make, solely to transcribe them into text. The audio is discarded immediately after transcription; we do not retain it.</li>
+        <li><strong>OpenAI</strong> — receives the voice recordings you make, to transcribe them into text, and the live audio of a live session, so Deesca can listen and answer you out loud. We do not retain the raw audio. For live sessions OpenAI also receives a one-way hashed identifier, which cannot be turned back into your account and is used only to prevent abuse.</li>
       </ul>
-      <p>We send only the relationship content you choose to submit. We do <strong>not</strong> send your email address or other account identifiers to these AI providers, and all transmission is over encrypted connections.</p>
-      <p><strong>Equal protection.</strong> We only share your data with third parties that are contractually bound to protect it to at least the same standard described in this policy. Anthropic and OpenAI process your data under their commercial API terms, which <strong>do not use your content to train their models</strong>. Your content is never sold and is never used for advertising or cross-app tracking.</p>
+      <p>We send only the relationship content you choose to submit. We do <strong>not</strong> send your email address or other account identifiers to these AI providers (apart from the hashed identifier described above), and all transmission is over encrypted connections.</p>
+      <p><strong>Equal protection.</strong> We only share your data with third parties that are contractually bound to protect it to at least the same standard described in this policy. Anthropic and OpenAI process your data under their commercial API terms, which <strong>do not use your content to train their models</strong>. Your content (what you write, say or upload) is never sold, never shared with advertising partners, and never used for advertising.</p>
+
+      <h2>Advertising measurement (Meta)</h2>
+      <p>We advertise Deesca on Facebook and Instagram. To learn whether those ads lead to people installing Deesca, the app includes Meta's software development kit (SDK) for app events.</p>
+      <p>What Meta Platforms Ireland Limited receives:</p>
+      <ul>
+        <li>that the app was installed and opened, with basic technical details sent by the SDK (such as device model, operating-system version, app version, language and time zone);</li>
+        <li>a random installation identifier created by Meta's SDK.</li>
+      </ul>
+      <p>What Meta never receives: your purchases or subscription status, the text you write, transcripts, voice recordings, screenshots, live-session audio, your or your partner's names, your email address, or anything from your sessions, journal or coach chats. Deesca does not ask for permission to track you across other companies' apps and websites, does not read your device's advertising identifier (IDFA), and has turned off the SDK's automatic in-app purchase logging.</p>
+      <p>Meta uses this information to measure and improve the delivery of our ads, under its own terms and privacy policy (<a href="https://www.facebook.com/privacy/policy/">facebook.com/privacy/policy</a>), and may process it as a separate controller. If you have a Facebook or Instagram account, you can review and disconnect app activity Meta has received in your Meta account settings (“Your activity off Meta technologies”). You can also contact us to object.</p>
 
       <h2>Other service providers (sub-processors)</h2>
       <ul>
@@ -67,6 +79,7 @@
         <li><strong>RevenueCat + Apple / Google Play</strong> — subscription management. We never receive your full payment-card details.</li>
         <li><strong>PostHog</strong> (EU hosting) — product-usage analytics, so we can see which parts of the app work and where people get stuck.</li>
         <li><strong>Sentry</strong> (EU hosting) — crash and error reports, so we can fix what breaks.</li>
+        <li><strong>Meta</strong> (Meta Platforms Ireland Limited) — measuring our own ads only; see “Advertising measurement (Meta)”.</li>
       </ul>
 
       <h2>Storage, security, retention</h2>
