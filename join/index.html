@@ -11,16 +11,22 @@
      message the app ever asks anyone to send. -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Someone wants to sort things out with you">
-<meta property="og:description" content="A private room on Deesca. You each write your side — separately — and it helps turn that into something you both agree on.">
+<meta property="og:description" content="A private room on Deesca. You each write your side, separately, and it helps turn that into something you both agree on. No app needed.">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#F6EEE2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15122B" media="(prefers-color-scheme: dark)">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<meta name="robots" content="noindex">
+<!-- The room code sits in the URL: never hand it to another site as a referrer. -->
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 <style>
+  @font-face {
+    font-family: Inter; font-style: normal; font-weight: 400 800; font-display: swap;
+    src: url("/assets/fonts/inter-latin.woff2") format("woff2");
+  }
   /* Deesca's own tokens (constants/theme.ts) — this page is the brand's first
      impression on someone who has never seen the app, so it uses the real palette
      rather than an approximation of it. */
@@ -34,6 +40,7 @@
     --accent: #C4560F;
     --accent-soft: rgba(244, 132, 60, 0.12);
     --on-accent: #FFFFFF;
+    --danger: #B3372B;
     --shadow: 0 1px 2px rgba(44, 37, 33, .04), 0 8px 28px rgba(44, 37, 33, .07);
   }
   @media (prefers-color-scheme: dark) {
@@ -47,12 +54,13 @@
       --accent: #F4843C;
       --accent-soft: rgba(244, 132, 60, 0.14);
       --on-accent: #1B1206;
+      --danger: #FF9A8C;
       --shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 10px 32px rgba(0, 0, 0, .32);
     }
   }
 
   * { box-sizing: border-box; }
-  html, body { height: 100%; }
+  html, body { min-height: 100%; }
 
   body {
     margin: 0;
@@ -62,11 +70,16 @@
     font-size: 16px;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
-    align-items: center;
+    align-items: safe center;
     justify-content: center;
     padding: 32px 22px calc(32px + env(safe-area-inset-bottom));
   }
+  /* The self-hosted Inter is the latin subset: without ş, ğ and İ, Turkish would mix
+     two typefaces inside one word. The system face covers all of it. */
+  html[lang="tr"] body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
 
   main {
     width: 100%;
@@ -140,26 +153,75 @@
   }
 
   .actions { display: flex; flex-direction: column; gap: 0.65rem; }
+  .actions .under { margin: 0 0 .5rem; }
 
-  a.btn {
+  .btn {
     display: block;
+    width: 100%;
     padding: 1rem 1.25rem;
     border-radius: 999px;
-    font-size: 1rem;
+    font: inherit;
     font-weight: 600;
     text-align: center;
     text-decoration: none;
     border: 1px solid transparent;
+    cursor: pointer;
     transition: transform .12s ease, opacity .12s ease;
   }
-  a.btn:active { transform: scale(.985); }
-  a.primary { background: var(--accent); color: var(--on-accent); box-shadow: var(--shadow); }
-  a.secondary { background: transparent; color: var(--ink); border-color: var(--rule); }
-  a.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-  @media (prefers-reduced-motion: reduce) {
-    a.btn { transition: none; }
-    a.btn:active { transform: none; }
+  .btn:active { transform: scale(.985); }
+  .btn:disabled { opacity: .6; cursor: default; transform: none; }
+  .primary { background: var(--accent); color: var(--on-accent); box-shadow: var(--shadow); }
+  .secondary { background: transparent; color: var(--ink); border-color: var(--rule); }
+  .quiet {
+    background: none; border: 0; padding: .6rem; font: inherit; font-size: .85rem;
+    color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+    display: block; margin: 0 auto;
   }
+  .danger { background: transparent; color: var(--danger); border-color: var(--danger); }
+  .btn:focus-visible, .quiet:focus-visible, .field:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+    .btn:active { transform: none; }
+  }
+  .under { text-align: center; font-size: .85rem; color: var(--ink-soft); margin: .6rem 0 .5rem; }
+
+  .fieldwrap { margin-bottom: 1rem; }
+  .fieldwrap label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: .4rem; }
+  /* 16px or more: below that, iOS Safari zooms the page when the field is tapped. */
+  .field {
+    width: 100%; font: inherit; font-size: 1rem; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--rule); border-radius: 14px; padding: .85rem 1rem;
+  }
+  textarea.field { min-height: 11rem; resize: vertical; }
+  .field::placeholder { color: var(--ink-faint); }
+  .hint { font-size: .8rem; color: var(--ink-soft); margin: .45rem 0 0; }
+  .legal { font-size: .82rem; line-height: 1.5; color: var(--ink-soft); margin: 0 0 1rem; }
+  .legal a { color: inherit; }
+  .error { color: var(--danger); font-size: .9rem; text-align: center; margin: .9rem 0 0; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 18px;
+    box-shadow: var(--shadow); padding: 1.15rem 1.2rem; margin-bottom: 1rem;
+  }
+  .card h2 { font-size: 1rem; margin: 0 0 .6rem; letter-spacing: -.01em; }
+  .card h3 { font-size: .8rem; margin: .9rem 0 .2rem; color: var(--ink-soft); font-weight: 600; }
+  .card p { margin: 0; }
+  .card ul, .card ol { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: .6rem; }
+  .card li::marker { color: var(--accent); font-weight: 700; }
+  .kicker { text-align: center; color: var(--accent); font-weight: 600; font-size: .85rem; margin: 0 0 .5rem; }
+  .score { display: grid; grid-template-columns: 1fr auto; gap: .3rem .8rem; font-size: .9rem; margin-bottom: .7rem; }
+  .track { grid-column: 1 / -1; height: 7px; border-radius: 4px; background: var(--accent-soft); overflow: hidden; }
+  .track i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+  .notice { background: var(--accent-soft); border-radius: 14px; padding: .8rem 1rem; font-size: .92rem; margin-bottom: 1rem; text-align: center; }
+
+  /* The app's breathing orb, for the wait. */
+  .orb {
+    width: 92px; height: 92px; margin: .5rem auto 1.8rem; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FBC29A, #F4843C 60%, #DA631C);
+    animation: breathe 7s ease-in-out infinite;
+  }
+  @keyframes breathe { 0%, 100% { transform: scale(.82); opacity: .8; } 50% { transform: scale(1); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .orb { animation: none; } }
 
   /* The reassurance block. Someone receiving "let's resolve our argument in an app"
      is entitled to wonder whether they're being monitored — say plainly that they
@@ -204,94 +266,20 @@
   }
   .foot a { color: var(--ink-faint); }
 
-  .hidden { display: none !important; }
+  .gap { height: .9rem; }
+  .again { margin-top: 1.4rem; }
 </style>
 </head>
 <body>
 <main>
   <p class="wordmark">deesca</p>
-
-  <h1 id="headline">Someone wants to sort things out with you</h1>
-  <p class="lede" id="lede">
-    They've opened a private room. You each write your side — separately — and Deesca
-    helps turn that into something you both actually agree on.
-  </p>
-
-  <div class="code-card" id="codeCard">
-    <p class="code-label">Room code</p>
-    <p class="code" id="code">------</p>
+  <div id="view" aria-live="polite">
+    <h1>Someone wants to sort things out with you</h1>
+    <noscript><p class="lede">Please turn on JavaScript to join the room from this page, or open the invite in the Deesca app.</p></noscript>
   </div>
-
-  <div class="actions">
-    <a class="btn primary" id="openApp" href="#">Open in Deesca</a>
-    <a class="btn secondary" id="getApp" href="https://apps.apple.com/app/id6780991520">Get Deesca — free</a>
-  </div>
-
-  <ul class="assurances">
-    <li>
-      <span class="tick" aria-hidden="true">✓</span>
-      <span><b>Your side stays yours.</b> They never see what you write — only the guidance you both get back.</span>
-    </li>
-    <li>
-      <span class="tick" aria-hidden="true">✓</span>
-      <span><b>Nobody is being monitored.</b> A room is one conversation, opened on purpose, that either of you can leave.</span>
-    </li>
-    <li>
-      <span class="tick" aria-hidden="true">✓</span>
-      <span><b>About five minutes.</b> You'll sign in with your own account, write your side, and that's it.</span>
-    </li>
-  </ul>
-
-  <p class="foot">
-    <a href="https://deesca.com/privacy/">Privacy Policy</a>
-  </p>
+  <p class="foot" id="foot"><a href="/privacy/">Privacy Policy</a></p>
 </main>
-
-<script>
-  // Deliberately NO auto-redirect.
-  //
-  // The obvious version assigns location.href to the truceful:// scheme on load and
-  // races a timer to the App Store. On iOS that shows "Safari cannot open the page
-  // because the address is invalid" to precisely the people this page exists for —
-  // the ones without the app — before they read a word. A custom scheme cannot fail
-  // quietly the way a Universal Link can. So both paths are one explicit tap and
-  // nobody sees an error.
-  //
-  // Once associatedDomains + an apple-app-site-association file ship (a binary
-  // change), this URL becomes a real Universal Link: iOS opens the app directly and
-  // this page renders only for people who genuinely need the App Store.
-  (function () {
-    var params = new URLSearchParams(window.location.search);
-    // `c`, never `code` — lib/auth.tsx treats any inbound URL containing "code=" as
-    // a magic link and would try to exchange a room code as a PKCE token.
-    var raw = params.get('c') || '';
-    var code = raw.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
-
-    var openApp = document.getElementById('openApp');
-
-    // Android has no App Store: send those visitors to the Android page instead
-    // (the waitlist now; switch to the Google Play listing once Deesca is live there:
-    // https://play.google.com/store/apps/details?id=com.truceful.app).
-    if (/Android/i.test(navigator.userAgent)) {
-      var getApp = document.getElementById('getApp');
-      getApp.setAttribute('href', 'https://deesca.com/android/');
-      getApp.textContent = 'Deesca for Android';
-    }
-
-    if (code) {
-      document.getElementById('code').textContent = code;
-      openApp.setAttribute('href', 'truceful://rooms?join=' + encodeURIComponent(code));
-      return;
-    }
-
-    // No code in the link — degrade to something still useful rather than six
-    // dashes above a button that goes nowhere.
-    document.getElementById('headline').textContent = 'Join a room on Deesca';
-    document.getElementById('lede').textContent =
-      'This invite link is missing its room code. Ask them to send it again, or enter the code in the app.';
-    document.getElementById('codeCard').classList.add('hidden');
-    openApp.classList.add('hidden');
-  })();
-</script>
+<script src="strings.js"></script>
+<script src="join.js"></script>
 </body>
 </html>
