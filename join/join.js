@@ -99,11 +99,22 @@
   // refreshes would present the same one twice.
   var refreshing = null;
   function fresh() {
+    // Tapping the invite again opens a second tab. Whichever tab refreshed last holds
+    // the live token, so take what is stored over what this tab remembers: presenting
+    // an old one can cost the whole browser its seat, and join_room() gives no second.
+    session = read(localStorage, SESSION) || session;
+    if (!session) return Promise.reject(new Error('signed out'));
     if (session.until - Date.now() > 60000) return Promise.resolve();
-    refreshing = refreshing || http('POST', '/auth/v1/token?grant_type=refresh_token', { refresh_token: session.refresh })
+    var used = session.refresh;
+    refreshing = refreshing || http('POST', '/auth/v1/token?grant_type=refresh_token', { refresh_token: used })
       .then(keep, function (e) {
-        // Refused for good (not merely offline): this browser has lost its seat.
-        if (e.status === 400 || e.status === 401 || e.status === 403) keep(null);
+        // Refused for good (not merely offline): this browser has lost its seat, unless
+        // another tab refreshed at the same moment and stored a newer token.
+        if (e.status === 400 || e.status === 401 || e.status === 403) {
+          var now = read(localStorage, SESSION);
+          if (now && now.refresh !== used) { session = now; return; }
+          keep(null);
+        }
         throw e;
       })
       .finally(function () { refreshing = null; });
@@ -121,6 +132,7 @@
   var COLS = 'id,status,current_round,result,creator_resolved,partner_resolved';
   var code = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
   var room = null;
+  var known = false;      // the room has been loaded once, so an empty answer means it is gone
   var mine = false;       // my side of the CURRENT round is in
   var kicked = 0;         // the round this page last asked the server to write up
   var writing = false;    // that request is on the wire
@@ -132,6 +144,7 @@
     return api('GET', '/rest/v1/mediation_rooms?select=' + COLS + '&code=eq.' + code).then(function (rows) {
       room = rows[0] || null;
       if (!room) return null;
+      known = true;
       return api('GET', '/rest/v1/mediation_submissions?select=round&room_id=eq.' + room.id +
         '&user_id=eq.' + session.uid + '&round=eq.' + room.current_round).then(function (subs) {
         mine = subs.length > 0;
@@ -166,7 +179,10 @@
 
   var painted = '';
   function paint() {
-    if (!room) return;
+    if (!room) {
+      if (known) goneView();
+      return;
+    }
     if (room.status === 'ready' && kicked !== room.current_round) writeUp();
     // Repaint only on a real change, so a poll never closes a dialog or moves the page.
     var now = [room.status, room.current_round, mine, writing, addRound, room.creator_resolved, room.partner_resolved].join();
@@ -282,9 +298,13 @@
         })
         .then(function () { paint(); })
         .catch(function () {
-          error.textContent = t('eSend');
-          send.disabled = false;
-          send.textContent = t('send');
+          // It may have arrived and only the answer got lost. Look before saying it failed.
+          return load().catch(function () {}).then(function () {
+            if (mine || !room) { paint(); return; }
+            error.textContent = t('eSend');
+            send.disabled = false;
+            send.textContent = t('send');
+          });
         });
     });
 
@@ -311,6 +331,13 @@
       el('p', { class: 'lede', text: t(bothIn ? 'writingUp' : 'waiting') }),
       bothIn ? null : eraseLink(),
     ]);
+  }
+
+  // The other person closed the room, or deleted their account.
+  function goneView() {
+    clearTimeout(timer);
+    painted = '';
+    show('gone', [el('h1', { text: t('title') }), el('p', { class: 'lede', text: t('eClosed') })]);
   }
 
   function failedView() {
@@ -412,6 +439,7 @@
         keep(null);
         write(sessionStorage, DRAFT, null);
         room = null;
+        known = false;
         show('erased', [el('h1', { text: t('erased') }), el('p', { class: 'lede', text: t('erasedBody') })]);
       }).catch(function () { error.textContent = t('eNet'); yes.disabled = false; });
     });

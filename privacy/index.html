@@ -39,7 +39,7 @@
       <h2>Data we collect</h2>
       <ul>
         <li><strong>Account:</strong> when you first open the app we create an account with a random identifier and no email. If you choose to link it, we also store your Sign in with Apple identifier, your Google sign-in identifier (on Android) or your email address (passwordless sign-in).</li>
-        <li><strong>You provide:</strong> your name and your partner's name/details, relationship status, onboarding answers (including how you heard about Deesca), the text of arguments and reflections you enter, screenshots you upload, voice recordings you make, and what is said during a live session.</li>
+        <li><strong>You provide:</strong> your name and your partner's name/details, relationship status, onboarding answers (including how you heard about Deesca), the text of arguments and reflections you enter, letters you write to open later and the photos or videos you add to them, screenshots you upload, voice recordings you make, and what is said during a live session.</li>
         <li><strong>Generated:</strong> AI analyses (mediation reports, cooldown reports, red-flag analyses), a per-user "relationship memory" summary, mood/journal entries, and usage counts.</li>
         <li><strong>Automatic:</strong> basic device/diagnostic data, crash reports, and product-usage events (for example, that a screen was opened or a plan was selected), tied to your random account identifier. These never include the text you write, transcripts, screenshots, names, or your email address.</li>
         <li><strong>Purchases:</strong> subscription status via Apple or Google Play, and RevenueCat. We never receive your full payment-card details.</li>
@@ -52,6 +52,9 @@
       <h2>Audio</h2>
       <p>Voice recordings are sent for transcription, then <strong>discarded</strong> — we do not retain the raw audio. The resulting text is stored as your session/journal content.</p>
       <p><strong>Live sessions.</strong> In the Live Argument screen you can talk it through with Deesca live. While a session is running, the audio from your phone's microphone is streamed to OpenAI so Deesca can listen and answer out loud. It can pick up everyone in the room, so make sure the other person knows Deesca is listening and agrees before you start. We do not record or store the audio of a live session; only the written transcript is kept, and you can edit it before it is analyzed. A session stops when you end it, and is limited in length.</p>
+
+      <h2>Letters to the future</h2>
+      <p>A letter, and any photo or video you add to it, is stored on Supabase in your own account until you delete it or your account. The app shows you the text only from the day you chose. Letters are not sent to our AI providers and are not part of your relationship memory. If you allow notifications, a reminder is scheduled on your phone for that day; it does not contain the letter's title or text.</p>
 
       <h2>AI processing &amp; your explicit consent</h2>
       <p>Deesca's core features work by sending the content you choose to submit to trusted third-party AI providers, which generate your guidance. <strong>Before any of your content is sent to these providers, we ask for your explicit consent inside the app</strong> — you are shown a clear disclosure of what is sent and to whom, and you must agree before Deesca proceeds. You can withdraw at any time by deleting your account (see “Your rights &amp; choices”).</p>
@@ -90,7 +93,7 @@
       <ul>
         <li><strong>AI processing consent:</strong> you agree in-app before any content is sent to our AI providers, and you can withdraw at any time by deleting your account.</li>
         <li><strong>Access/export</strong> your data: contact us.</li>
-        <li><strong>Delete everything:</strong> Settings → Delete account permanently erases your account and all associated data (sessions, journals, coach memory, partner details).</li>
+        <li><strong>Delete everything:</strong> Settings → Delete account permanently erases your account and all associated data (sessions, journals, letters with their photos and videos, coach memory, partner details).</li>
         <li><strong>Manage subscription:</strong> on iPhone through your Apple ID settings; on Android in Google Play &rarr; Payments &amp; subscriptions.</li>
       </ul>
 
