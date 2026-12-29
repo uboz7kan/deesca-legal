@@ -66,11 +66,22 @@
   function button(label, kind, on) { return el('button', { type: 'button', class: 'btn ' + kind, text: label, on: on }); }
 
   // ── API ──────────────────────────────────────────────────────────────────
-  function read(store, key) { try { return JSON.parse(store.getItem(key)); } catch (e) { return null; } }
+  // The store is named, not passed: with site data blocked, merely reading
+  // window.localStorage throws, and the page used to stop at its title with no button.
+  function read(store, key) { try { return JSON.parse(window[store].getItem(key)); } catch (e) { return null; } }
   function write(store, key, value) {
-    try { value === null ? store.removeItem(key) : store.setItem(key, JSON.stringify(value)); } catch (e) { /* private mode */ }
+    try { value === null ? window[store].removeItem(key) : window[store].setItem(key, JSON.stringify(value)); } catch (e) { /* private mode */ }
   }
-  var session = read(localStorage, SESSION);
+  // The seat lives in this browser's storage, and join_room() gives it once. Where
+  // nothing can be stored, a reload would lose it for good: say so before taking it.
+  var CAN_KEEP = (function () {
+    try {
+      window.localStorage.setItem(SESSION + '.probe', '1');
+      window.localStorage.removeItem(SESSION + '.probe');
+      return true;
+    } catch (e) { return false; }
+  })();
+  var session = read('localStorage', SESSION);
 
   function http(method, path, body, headers) {
     var h = { apikey: KEY, 'Content-Type': 'application/json' };
@@ -89,9 +100,12 @@
   }
   function keep(s) {
     session = s && { access: s.access_token, refresh: s.refresh_token, uid: s.user.id, until: Date.now() + s.expires_in * 1000 };
-    write(localStorage, SESSION, session);
+    write('localStorage', SESSION, session);
   }
   function signIn() {
+    // Another tab of this invite may have joined since this one loaded. Signing up
+    // again would replace its session in storage, and both tabs would lose the seat.
+    session = read('localStorage', SESSION) || session;
     if (session) return Promise.resolve();
     return http('POST', '/auth/v1/signup', { data: { source: 'web_join', locale: lang } }).then(keep);
   }
@@ -102,7 +116,7 @@
     // Tapping the invite again opens a second tab. Whichever tab refreshed last holds
     // the live token, so take what is stored over what this tab remembers: presenting
     // an old one can cost the whole browser its seat, and join_room() gives no second.
-    session = read(localStorage, SESSION) || session;
+    session = read('localStorage', SESSION) || session;
     if (!session) return Promise.reject(new Error('signed out'));
     if (session.until - Date.now() > 60000) return Promise.resolve();
     var used = session.refresh;
@@ -111,7 +125,7 @@
         // Refused for good (not merely offline): this browser has lost its seat, unless
         // another tab refreshed at the same moment and stored a newer token.
         if (e.status === 400 || e.status === 401 || e.status === 403) {
-          var now = read(localStorage, SESSION);
+          var now = read('localStorage', SESSION);
           if (now && now.refresh !== used) { session = now; return; }
           keep(null);
         }
@@ -223,8 +237,8 @@
       el('h1', { text: t('title') }),
       el('p', { class: 'lede', text: t('lede') }),
       el('div', { class: 'actions' }, [
-        go,
-        el('p', { class: 'under', text: t('startNote') }),
+        CAN_KEEP ? go : null,
+        CAN_KEEP ? el('p', { class: 'under', text: t('startNote') }) : null,
         error ? el('p', { class: 'error', role: 'alert', text: error }) : null,
         ANDROID ? null : el('a', { class: 'btn secondary', href: 'truceful://rooms?join=' + code, text: t('haveApp') }),
       ]),
@@ -255,7 +269,7 @@
 
   function writeView() {
     var round = room.current_round;
-    var saved = read(sessionStorage, DRAFT) || {};
+    var saved = read('sessionStorage', DRAFT) || {};
     var name = el('input', { class: 'field', id: 'name', maxlength: '40', autocomplete: 'given-name' });
     var side = el('textarea', { class: 'field', id: 'side', maxlength: '8000', placeholder: t('sidePh') });
     name.value = saved.name || '';
@@ -263,7 +277,7 @@
     var error = el('p', { class: 'error', role: 'alert' });
     function draft() {
       error.textContent = '';
-      write(sessionStorage, DRAFT, { name: name.value, side: side.value, round: round });
+      write('sessionStorage', DRAFT, { name: name.value, side: side.value, round: round });
     }
     name.addEventListener('input', draft);
     side.addEventListener('input', draft);
@@ -292,7 +306,7 @@
         })
         .then(function () {
           // Keep the name for a later round; the words themselves leave this browser.
-          write(sessionStorage, DRAFT, { name: name.value });
+          write('sessionStorage', DRAFT, { name: name.value });
           mine = true;
           return load().catch(function () {});
         })
@@ -437,7 +451,7 @@
       yes.disabled = true;
       api('POST', '/functions/v1/delete-account', {}).then(function () {
         keep(null);
-        write(sessionStorage, DRAFT, null);
+        write('sessionStorage', DRAFT, null);
         room = null;
         known = false;
         show('erased', [el('h1', { text: t('erased') }), el('p', { class: 'lede', text: t('erasedBody') })]);
@@ -454,7 +468,7 @@
   // ── start ────────────────────────────────────────────────────────────────
   document.querySelector('#foot a').textContent = t('privacy');
   if (code.length !== 6) codeView();
-  else if (!session) introView();
+  else if (!session) introView(CAN_KEEP ? undefined : t('eStorage'));
   else load().then(function (r) { r ? paint() : introView(); }, function () {
     // A dead session starts over; a dropped connection must not look like a fresh invite.
     introView(session ? t('eNet') : undefined);
